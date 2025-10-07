@@ -1,0 +1,131 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Teacher_Side.master.cs" Inherits="Learning_Management_System1.Teacher_Side" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title>Teacher Side</title>
+    <asp:ContentPlaceHolder ID="head" runat="server"> </asp:ContentPlaceHolder>
+
+    <style type="text/css">
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9;
+        }
+        .navbar {
+            width: 100%;
+            background: #004080;
+            color: white;
+        }
+        .navbar td {
+            padding: 10px;
+        }
+        .logo {
+            height: 60px;
+        }
+        .title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+        }
+        .exit-btn {
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .exit-icon {
+            height: 20px;
+            vertical-align: middle;
+        }
+        .menu-bar {
+            background: #0066cc;
+        }
+        .menu-bar a {
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+        }
+        .menu-bar a:hover {
+            background: #003366;
+        }
+        .content-area {
+            padding: 20px;
+            min-height: 500px;
+            background: #fff;
+        }
+        .footer {
+            background: #004080;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+         .auto-style1 {
+             width: 100%;
+             background: #004080;
+             color: white;
+             height: 85px;
+         }
+         .auto-style2 {
+             height: 75px;
+         }
+         .auto-style3 {
+             font-size: 20px;
+             font-weight: bold;
+             color: #fff;
+             height: 75px;
+         }
+    </style>
+
+</head>
+<body>
+    <form id="form1" runat="server">
+              <table class="auto-style1" width="100%">
+            <tr>
+                <td width="200px" class="auto-style2">
+                    <asp:Image ID="Image1" runat="server" CssClass="logo" ImageUrl="~/images/logo.jpg" style="border-radius: 50%; margin-left: 15px"/>
+                </td>
+                <td class="auto-style3" align="center">
+                    UNIVERSITY OF EDUCATION, WINNEBA - Teacher's DashBoard
+                </td>
+                <td align="right" class="auto-style2">
+                    <asp:LinkButton ID="LinkButton1" runat="server" CssClass="exit-btn" style=" margin-right: 15px" OnClick="LinkButton1_Click">Exit</asp:LinkButton>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="3"> 
+                   <img src="images/people2.jpg" alt="Student pic" style="width: 80rem">
+                </td>
+            </tr>
+
+        </table>
+
+        <div class="menu-bar">
+
+           <asp:Menu ID="AdminMenu" runat="server" Orientation="Horizontal" BorderStyle="None" Font-Bold="True" Height="70px" RenderingMode="Table" Width="1085px">
+                       <Items>
+                           <asp:MenuItem Text="Dash-Board" Value="Dash-Board" NavigateUrl="~/admin.aspx"></asp:MenuItem>
+                           <asp:MenuItem Text="Course Management" Value="Course Management" NavigateUrl="~/resource.aspx"></asp:MenuItem>
+                           <asp:MenuItem Text="submission" Value="Submission" NavigateUrl="./Teacher-view-submission.aspx"></asp:MenuItem>
+                       </Items>
+                        <StaticHoverStyle BorderColor="#99CCFF" ForeColor="Yellow" />
+                        <StaticMenuItemStyle HorizontalPadding="45px" BorderStyle="None" Height="30px" />
+                        <StaticMenuStyle BorderStyle="None" />
+                   </asp:Menu>
+        </div>
+
+        <div class="content-area">
+ <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server"> </asp:ContentPlaceHolder>
+           </div>
+
+        <div class="footer">
+            COPYRIGHT &copy; 2025 Group-4 Sub-5 | Teacher's Page
+        </div>
+
+    </form>
+</body>
+</html>
